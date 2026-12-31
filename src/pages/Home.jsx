@@ -21,6 +21,7 @@ import { ProfileView } from '../components/ProfileView';
 import { ActivityHistory } from '../components/ActivityHistory';
 import { SettingsView } from '../components/SettingsView';
 import { AnalyticsView } from '../components/AnalyticsView';
+import { SupportView } from '../components/SupportView';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 
@@ -393,6 +394,7 @@ export function Home() {
               onClearHistory={() => setActivities([])}
             />
             <SettingsView />
+            <SupportView />
           </div>
         )}
       </main>
