@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Bookmark, Calendar, FileText, Hash, RotateCcw } from 'lucide-react';
+import { Bookmark, Calendar, Copy, FileText, Hash, Pencil, RotateCcw, Trash2 } from 'lucide-react';
 import { Badge } from './Badge';
+import { CircularManagerModal } from './CircularManagerModal';
 
 const ARCHIVE_CIRCULARS = [
   {
@@ -91,6 +92,8 @@ export function CircularArchive({
   bookmarkedCodes = [],
   onToggleBookmark,
 }) {
+  const [circulars, setCirculars] = useState(ARCHIVE_CIRCULARS);
+  const [editingCircular, setEditingCircular] = useState(null);
   const [category, setCategory] = useState('All');
   const [department, setDepartment] = useState('All');
   const [dateFilter, setDateFilter] = useState('All');
@@ -99,7 +102,26 @@ export function CircularArchive({
 
   const normalized = query.trim().toLowerCase();
 
-  const items = ARCHIVE_CIRCULARS.filter((item) => {
+  const handleSaveEdit = (updated) => {
+    setCirculars((prev) => prev.map((c) => (c.code === updated.code ? updated : c)));
+    setEditingCircular(null);
+  };
+
+  const handleDuplicate = (item) => {
+    const copy = {
+      ...item,
+      code: `${item.code}-COPY-${Math.floor(100 + Math.random() * 900)}`,
+      title: `${item.title} (Copy)`,
+      status: 'Active',
+    };
+    setCirculars((prev) => [copy, ...prev]);
+  };
+
+  const handleDelete = (code) => {
+    setCirculars((prev) => prev.filter((c) => c.code !== code));
+  };
+
+  const items = circulars.filter((item) => {
     const matchesQuery =
       !normalized ||
       item.title.toLowerCase().includes(normalized) ||
@@ -159,7 +181,7 @@ export function CircularArchive({
           </p>
         </div>
         <span className="text-xs font-medium text-slate-500">
-          {items.length} of {ARCHIVE_CIRCULARS.length} circulars
+          {items.length} of {circulars.length} circulars
         </span>
       </div>
 
@@ -265,6 +287,39 @@ export function CircularArchive({
                   <Badge variant={STATUS_VARIANTS[item.status] || 'neutral'}>
                     {item.status}
                   </Badge>
+                  <button
+                    type="button"
+                    aria-label="Edit circular"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setEditingCircular(item);
+                    }}
+                    className="rounded-lg p-1 text-slate-400 transition-colors hover:bg-slate-100 hover:text-[#0B1F3A] cursor-pointer"
+                  >
+                    <Pencil className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Duplicate circular"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleDuplicate(item);
+                    }}
+                    className="rounded-lg p-1 text-slate-400 transition-colors hover:bg-slate-100 hover:text-[#0B1F3A] cursor-pointer"
+                  >
+                    <Copy className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Delete circular"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleDelete(item.code);
+                    }}
+                    className="rounded-lg p-1 text-slate-400 transition-colors hover:bg-red-50 hover:text-red-600 cursor-pointer"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
                   {onToggleBookmark && (
                     <button
                       type="button"
@@ -315,6 +370,13 @@ export function CircularArchive({
           </article>
         ))}
       </div>
+      {editingCircular && (
+        <CircularManagerModal
+          circular={editingCircular}
+          onSave={handleSaveEdit}
+          onClose={() => setEditingCircular(null)}
+        />
+      )}
     </section>
   );
 }
