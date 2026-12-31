@@ -16,6 +16,7 @@ import { ServiceCard } from '../components/ServiceCard';
 import { CircularArchive } from '../components/CircularArchive';
 import { CircularDetail } from '../components/CircularDetail';
 import { DashboardView } from '../components/DashboardView';
+import { ProgressTracker } from '../components/ProgressTracker';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 const SERVICES = [
@@ -291,39 +292,7 @@ export function Home() {
           </section>
         )}
 
-        {activeTab === 'progress' && (
-          <section>
-            <h2 className="text-2xl font-bold tracking-tight text-[#0B1F3A]">
-              My Progress
-            </h2>
-            <p className="mt-1 text-sm text-slate-600">
-              Track the real-time status of your submitted applications.
-            </p>
-            <div className="mt-6 space-y-4">
-              {APPLICATIONS.map((app) => (
-                <div
-                  key={app.id}
-                  className="flex flex-col justify-between gap-3 rounded-xl border border-slate-200 bg-white p-5 sm:flex-row sm:items-center"
-                >
-                  <div>
-                    <span className="text-xs font-semibold text-slate-500">
-                      {app.id} • {app.department}
-                    </span>
-                    <h3 className="mt-1 text-base font-semibold text-[#0B1F3A]">
-                      {app.title}
-                    </h3>
-                    <p className="mt-0.5 text-xs text-slate-500">
-                      Last updated: {app.updated}
-                    </p>
-                  </div>
-                  <Badge variant={app.status === 'Approved' ? 'success' : 'saffron'}>
-                    {app.status}
-                  </Badge>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
+        {activeTab === 'progress' && <ProgressTracker />}
 
         {activeTab === 'profile' && (
           <section className="max-w-2xl rounded-xl border border-slate-200 bg-white p-6">
