@@ -20,6 +20,7 @@ import { ProgressTracker } from '../components/ProgressTracker';
 import { ProfileView } from '../components/ProfileView';
 import { ActivityHistory } from '../components/ActivityHistory';
 import { SettingsView } from '../components/SettingsView';
+import { AnalyticsView } from '../components/AnalyticsView';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 
@@ -228,16 +229,21 @@ export function Home() {
       />
 
       {activeTab === 'dashboard' && (
-        <DashboardView
-          query={query}
-          onQueryChange={setQuery}
-          onExplore={() => setActiveTab('explore')}
-          onSelectCategory={(category) => {
-            setQuery(category);
-            setActiveTab('explore');
-          }}
-          onViewProgress={() => setActiveTab('progress')}
-        />
+        <>
+          <DashboardView
+            query={query}
+            onQueryChange={setQuery}
+            onExplore={() => setActiveTab('explore')}
+            onSelectCategory={(category) => {
+              setQuery(category);
+              setActiveTab('explore');
+            }}
+            onViewProgress={() => setActiveTab('progress')}
+          />
+          <div className="mx-auto max-w-6xl px-5 pb-10">
+            <AnalyticsView />
+          </div>
+        </>
       )}
 
       <main className="mx-auto max-w-6xl space-y-10 px-5 py-10">
