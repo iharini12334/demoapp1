@@ -10,10 +10,9 @@ import {
 } from 'lucide-react';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
-import { Button } from '../components/Button';
 import { Badge } from '../components/Badge';
 import { ServiceCard } from '../components/ServiceCard';
-import { NoticeBanner } from '../components/NoticeBanner';
+import { DashboardView } from '../components/DashboardView';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 const SERVICES = [
@@ -108,78 +107,49 @@ export function Home() {
       <Navbar activeTab={activeTab} onTabChange={setActiveTab} />
 
       {activeTab === 'dashboard' && (
-        <section className="bg-[#0B1F3A] text-white">
-          <div className="mx-auto max-w-6xl px-5 py-14 sm:py-16">
-            <Badge variant="saffron" className="bg-[#FF9933]/20 text-[#FF9933]">
-              Unified Public Service Delivery
-            </Badge>
-            <h1 className="mt-4 max-w-2xl text-3xl font-bold tracking-tight sm:text-4xl">
-              Fast, transparent government services for every citizen.
-            </h1>
-            <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-300">
-              Access verified certificates, pay municipal dues, and track
-              applications in real time from one secure portal.
-            </p>
-
-            <div className="mt-8 flex max-w-xl flex-col gap-3 sm:flex-row">
-              <div className="relative flex-1">
-                <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                <input
-                  type="search"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search services (e.g. Property Tax, Identity)..."
-                  className="w-full rounded-lg border border-white/15 bg-white py-2.5 pr-4 pl-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#FF9933] focus:outline-none"
-                />
-              </div>
-              <Button variant="primary" size="md" onClick={() => setActiveTab('explore')}>
-                Explore All
-              </Button>
-            </div>
-          </div>
-        </section>
+        <DashboardView
+          query={query}
+          onQueryChange={setQuery}
+          onExplore={() => setActiveTab('explore')}
+          onSelectCategory={(category) => {
+            setQuery(category);
+            setActiveTab('explore');
+          }}
+          onViewProgress={() => setActiveTab('progress')}
+        />
       )}
 
       <main className="mx-auto max-w-6xl space-y-10 px-5 py-10">
-        {(activeTab === 'dashboard' || activeTab === 'explore') && (
-          <>
-            {activeTab === 'dashboard' && (
-              <NoticeBanner
-                title="Public Notice: Digital Signature Migration"
-                message="All municipal and civil registry certificates issued after January 1, 2027 include QR-verifiable digital signatures."
-              />
-            )}
-
-            <section>
-              <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-                <div>
-                  <h2 className="text-2xl font-bold tracking-tight text-[#0B1F3A]">
-                    {activeTab === 'explore' ? 'Explore Services' : 'Citizen Services'}
-                  </h2>
-                  <p className="mt-1 text-sm text-slate-600">
-                    Select a department service below to begin your online application.
-                  </p>
-                </div>
-                <span className="text-xs font-medium text-slate-500">
-                  Showing {filteredServices.length} of {SERVICES.length} services
-                </span>
+        {activeTab === 'explore' && (
+          <section>
+            <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+              <div>
+                <h2 className="text-2xl font-bold tracking-tight text-[#0B1F3A]">
+                  Explore Services
+                </h2>
+                <p className="mt-1 text-sm text-slate-600">
+                  Select a department service below to begin your online application.
+                </p>
               </div>
+              <span className="text-xs font-medium text-slate-500">
+                Showing {filteredServices.length} of {SERVICES.length} services
+              </span>
+            </div>
 
-              <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {filteredServices.map((service) => (
-                  <ServiceCard
-                    key={service.id}
-                    icon={service.icon}
-                    category={service.category}
-                    title={service.title}
-                    description={service.description}
-                    eta={service.eta}
-                    onSelect={() => setActiveTab('progress')}
-                  />
-                ))}
-              </div>
-            </section>
-          </>
+            <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {filteredServices.map((service) => (
+                <ServiceCard
+                  key={service.id}
+                  icon={service.icon}
+                  category={service.category}
+                  title={service.title}
+                  description={service.description}
+                  eta={service.eta}
+                  onSelect={() => setActiveTab('progress')}
+                />
+              ))}
+            </div>
+          </section>
         )}
 
         {activeTab === 'categories' && (
