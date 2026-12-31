@@ -2,16 +2,17 @@ import {
   ArrowRight,
   Bell,
   BookmarkCheck,
-  Building2,
+  Briefcase,
   CheckCircle2,
   Clock,
   FileCheck2,
-  FileText,
-  HeartHandshake,
-  IdCard,
+  GraduationCap,
+  HandHeart,
+  HeartPulse,
   Landmark,
-  Scale,
+  Receipt,
   Search,
+  Sprout,
 } from 'lucide-react';
 import { Badge } from './Badge';
 import { Button } from './Button';
@@ -98,12 +99,13 @@ const NOTIFICATIONS = [
 ];
 
 const CATEGORY_SHORTCUTS = [
-  { name: 'Civil Registry', icon: FileText, count: '8 services' },
-  { name: 'Identity', icon: IdCard, count: '5 services' },
-  { name: 'Municipal', icon: Building2, count: '11 services' },
-  { name: 'Commerce', icon: Landmark, count: '6 services' },
-  { name: 'Justice', icon: Scale, count: '4 services' },
-  { name: 'Welfare', icon: HeartHandshake, count: '9 services' },
+  { name: 'Education', icon: GraduationCap, count: '9 services' },
+  { name: 'Employment', icon: Briefcase, count: '6 services' },
+  { name: 'Revenue', icon: Receipt, count: '8 services' },
+  { name: 'Health', icon: HeartPulse, count: '7 services' },
+  { name: 'Public Welfare', icon: HandHeart, count: '10 services' },
+  { name: 'Agriculture', icon: Sprout, count: '5 services' },
+  { name: 'General Administration', icon: Landmark, count: '12 services' },
 ];
 
 export function DashboardView({
@@ -305,7 +307,7 @@ export function DashboardView({
             </div>
           </div>
 
-          <div className="mt-4 grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
+          <div className="mt-4 grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
             {CATEGORY_SHORTCUTS.map(({ name, icon: Icon, count }) => (
               <button
                 key={name}

@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import {
-  Building2,
-  FileText,
-  HeartHandshake,
-  IdCard,
+  Briefcase,
+  GraduationCap,
+  HandHeart,
+  HeartPulse,
   Landmark,
-  Scale,
-  Search,
+  Receipt,
+  Sprout,
 } from 'lucide-react';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
@@ -18,58 +18,67 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 const SERVICES = [
   {
-    id: 'birth-cert',
-    icon: FileText,
-    category: 'Civil Registry',
-    title: 'Birth & Death Certificates',
+    id: 'education-scholarships',
+    icon: GraduationCap,
+    category: 'Education',
+    title: 'Scholarships & Academic Records',
     description:
-      'Apply for digitally signed birth or death certificates and request corrections online.',
-    eta: '3–5 Business Days',
+      'Apply for state scholarships, verify school leaving certificates, and check exam portals.',
+    eta: '5–7 Business Days',
   },
   {
-    id: 'id-card',
-    icon: IdCard,
-    category: 'Identity',
-    title: 'Citizen ID & Address Update',
+    id: 'employment-exchange',
+    icon: Briefcase,
+    category: 'Employment',
+    title: 'Employment Exchange & Skill Portal',
     description:
-      'Update residential address, mobile number, or download your verified digital ID card.',
+      'Register as a job seeker, renew employment cards, and enroll in skill programs.',
     eta: '24–48 Hours',
   },
   {
-    id: 'property-tax',
-    icon: Building2,
-    category: 'Municipal',
-    title: 'Property Tax & Land Records',
+    id: 'revenue-land',
+    icon: Receipt,
+    category: 'Revenue',
+    title: 'Land Records & Revenue Dues',
     description:
-      'View assessed property tax, pay dues securely, and download certified land extracts.',
+      'Download certified land extracts, pay property revenue, and track mutation requests.',
     eta: 'Instant Receipt',
   },
   {
-    id: 'business-license',
-    icon: Landmark,
-    category: 'Commerce',
-    title: 'Trade & Business Licensing',
+    id: 'health-card',
+    icon: HeartPulse,
+    category: 'Health',
+    title: 'Public Health & Immunization',
     description:
-      'Register new local businesses, renew trade permits, and track inspection status.',
-    eta: '7 Business Days',
+      'Download digital health cards, book clinic appointments, and access immunization records.',
+    eta: 'Instant',
   },
   {
-    id: 'legal-aid',
-    icon: Scale,
-    category: 'Justice',
-    title: 'Grievance & Legal Aid',
-    description:
-      'File public service grievances, request RTI records, or apply for citizen legal aid.',
-    eta: '15 Business Days',
-  },
-  {
-    id: 'welfare',
-    icon: HeartHandshake,
-    category: 'Welfare',
+    id: 'public-welfare',
+    icon: HandHeart,
+    category: 'Public Welfare',
     title: 'Social Welfare & Pensions',
     description:
       'Check eligibility, submit pension life certificates, and track benefit disbursements.',
     eta: '5–7 Business Days',
+  },
+  {
+    id: 'agriculture-subsidy',
+    icon: Sprout,
+    category: 'Agriculture',
+    title: 'Farmer Subsidies & Crop Insurance',
+    description:
+      'Apply for seed/fertilizer subsidies, soil health cards, and crop insurance claims.',
+    eta: '7 Business Days',
+  },
+  {
+    id: 'general-admin',
+    icon: Landmark,
+    category: 'General Administration',
+    title: 'Citizen Certificates & RTI Filings',
+    description:
+      'Request domicile/income certificates, file RTI applications, and submit public grievances.',
+    eta: '3–5 Business Days',
   },
 ];
 
