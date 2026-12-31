@@ -49,6 +49,8 @@ const FEATURED_CIRCULARS = [
     department: 'Civil Registry',
     title: 'QR-Verifiable Digital Birth & Death Certificates',
     date: 'Dec 28, 2026',
+    isoDate: '2026-12-28',
+    keywords: ['qr', 'digital', 'birth', 'death', 'certificate', 'signature'],
     summary:
       'All municipal certificates issued from Jan 1, 2027 carry tamper-proof QR verification.',
   },
@@ -57,6 +59,8 @@ const FEATURED_CIRCULARS = [
     department: 'Municipal',
     title: 'Q1 Property Tax Early-Payment Rebate',
     date: 'Dec 22, 2026',
+    isoDate: '2026-12-22',
+    keywords: ['property', 'tax', 'rebate', 'payment', 'q1', 'residential'],
     summary:
       '5% rebate available on annual residential property tax paid online before Jan 31, 2027.',
   },
@@ -65,6 +69,8 @@ const FEATURED_CIRCULARS = [
     department: 'Commerce',
     title: 'Unified Trade License Renewal Window',
     date: 'Dec 15, 2026',
+    isoDate: '2026-12-15',
+    keywords: ['trade', 'license', 'renewal', 'business', 'retail', 'permit'],
     summary:
       'Single-window renewal for local retail and service establishments is now open.',
   },
@@ -107,6 +113,20 @@ export function DashboardView({
   onSelectCategory,
   onViewProgress,
 }) {
+  const normalizedQuery = query.trim().toLowerCase();
+
+  const matchingCirculars = FEATURED_CIRCULARS.filter((item) => {
+    if (!normalizedQuery) return true;
+    return (
+      item.title.toLowerCase().includes(normalizedQuery) ||
+      item.department.toLowerCase().includes(normalizedQuery) ||
+      item.code.toLowerCase().includes(normalizedQuery) ||
+      item.date.toLowerCase().includes(normalizedQuery) ||
+      item.isoDate.includes(normalizedQuery) ||
+      item.keywords.some((kw) => kw.toLowerCase().includes(normalizedQuery))
+    );
+  });
+
   return (
     <div className="space-y-10">
       {/* Welcome & Search Section */}
@@ -133,7 +153,7 @@ export function DashboardView({
                   type="search"
                   value={query}
                   onChange={(e) => onQueryChange(e.target.value)}
-                  placeholder="Search circulars, services, or departments..."
+                  placeholder="Search by title, department, keyword, ref # (CIR-2026/412), or date..."
                   className="w-full rounded-lg border border-white/15 bg-white py-2.5 pr-4 pl-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#FF9933] focus:outline-none"
                 />
               </div>
@@ -189,26 +209,45 @@ export function DashboardView({
             </div>
 
             <div className="space-y-3">
-              {FEATURED_CIRCULARS.map((item) => (
-                <article
-                  key={item.code}
-                  className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs transition-colors hover:border-[#0B1F3A]/30"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <Badge variant="saffron">{item.department}</Badge>
-                      <span className="text-xs font-semibold text-slate-500">
-                        {item.code}
-                      </span>
+              {matchingCirculars.length > 0 ? (
+                matchingCirculars.map((item) => (
+                  <article
+                    key={item.code}
+                    className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs transition-colors hover:border-[#0B1F3A]/30"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <Badge variant="saffron">{item.department}</Badge>
+                        <span className="text-xs font-semibold text-slate-500">
+                          {item.code}
+                        </span>
+                      </div>
+                      <span className="text-xs text-slate-500">{item.date}</span>
                     </div>
-                    <span className="text-xs text-slate-500">{item.date}</span>
-                  </div>
-                  <h3 className="mt-2.5 text-base font-semibold text-[#0B1F3A]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1 text-sm text-slate-600">{item.summary}</p>
-                </article>
-              ))}
+                    <h3 className="mt-2.5 text-base font-semibold text-[#0B1F3A]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1 text-sm text-slate-600">{item.summary}</p>
+                  </article>
+                ))
+              ) : (
+                <div className="rounded-xl border border-dashed border-slate-300 bg-white p-6 text-center">
+                  <p className="text-sm font-medium text-[#0B1F3A]">
+                    No circulars matched &ldquo;{query}&rdquo;
+                  </p>
+                  <p className="mt-1 text-xs text-slate-500">
+                    Try searching by title, department, keyword, reference number, or date.
+                  </p>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="mt-3"
+                    onClick={() => onQueryChange('')}
+                  >
+                    Clear search
+                  </Button>
+                </div>
+              )}
             </div>
           </div>
 
