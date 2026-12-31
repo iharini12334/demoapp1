@@ -17,6 +17,7 @@ import { CircularArchive } from '../components/CircularArchive';
 import { CircularDetail } from '../components/CircularDetail';
 import { DashboardView } from '../components/DashboardView';
 import { ProgressTracker } from '../components/ProgressTracker';
+import { ProfileView } from '../components/ProfileView';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 const SERVICES = [
@@ -295,33 +296,10 @@ export function Home() {
         {activeTab === 'progress' && <ProgressTracker />}
 
         {activeTab === 'profile' && (
-          <section className="max-w-2xl rounded-xl border border-slate-200 bg-white p-6">
-            <Badge variant="navy">Verified Citizen</Badge>
-            <h2 className="mt-3 text-2xl font-bold tracking-tight text-[#0B1F3A]">
-              Citizen Profile
-            </h2>
-            <p className="mt-1 text-sm text-slate-600">
-              Manage your verified identity details and notification preferences.
-            </p>
-            <div className="mt-6 grid gap-4 border-t border-slate-100 pt-5 text-sm sm:grid-cols-2">
-              <div>
-                <span className="text-xs font-medium text-slate-500">Full Name</span>
-                <p className="font-semibold text-[#0B1F3A]">Aarav Sharma</p>
-              </div>
-              <div>
-                <span className="text-xs font-medium text-slate-500">Citizen ID</span>
-                <p className="font-semibold text-[#0B1F3A]">CIR-9042-8810</p>
-              </div>
-              <div>
-                <span className="text-xs font-medium text-slate-500">Email</span>
-                <p className="font-semibold text-[#0B1F3A]">aarav.sharma@example.in</p>
-              </div>
-              <div>
-                <span className="text-xs font-medium text-slate-500">District</span>
-                <p className="font-semibold text-[#0B1F3A]">Central Metro</p>
-              </div>
-            </div>
-          </section>
+          <ProfileView
+            savedCount={savedIds.length}
+            procedureStatuses={procedureStatuses}
+          />
         )}
       </main>
 
