@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import {
+  Bookmark,
   Briefcase,
   GraduationCap,
   HandHeart,
@@ -105,6 +106,25 @@ export function Home() {
   const [activeTab, setActiveTab] = useState('dashboard');
   const [query, setQuery] = useState('');
   const [selectedCircular, setSelectedCircular] = useState(null);
+  const [bookmarkedCirculars, setBookmarkedCirculars] = useState([
+    {
+      code: 'CIR-2026/412',
+      title: 'QR-Verifiable Digital Birth & Death Certificates',
+      department: 'General Admin',
+      date: 'Dec 28, 2026',
+      status: 'Active',
+    },
+  ]);
+
+  const bookmarkedCodes = bookmarkedCirculars.map((c) => c.code);
+
+  const toggleBookmark = (circular) => {
+    setBookmarkedCirculars((prev) =>
+      prev.some((item) => item.code === circular.code)
+        ? prev.filter((item) => item.code !== circular.code)
+        : [...prev, circular]
+    );
+  };
 
   const filteredServices = SERVICES.filter(
     (service) =>
@@ -143,12 +163,16 @@ export function Home() {
             <CircularDetail
               circular={selectedCircular}
               onBack={() => setSelectedCircular(null)}
+              isBookmarked={bookmarkedCodes.includes(selectedCircular.code)}
+              onToggleBookmark={toggleBookmark}
             />
           ) : (
             <div className="space-y-12">
               <CircularArchive
                 query={query}
                 onSelectCircular={(item) => setSelectedCircular(item)}
+                bookmarkedCodes={bookmarkedCodes}
+                onToggleBookmark={toggleBookmark}
               />
 
             <section>
@@ -219,24 +243,51 @@ export function Home() {
         {activeTab === 'saved' && (
           <section>
             <h2 className="text-2xl font-bold tracking-tight text-[#0B1F3A]">
-              Saved Services
+              Saved Circulars
             </h2>
             <p className="mt-1 text-sm text-slate-600">
-              Quick access to your bookmarked government services.
+              Quick access to your bookmarked government circulars.
             </p>
-            <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {SERVICES.slice(0, 2).map((service) => (
-                <ServiceCard
-                  key={service.id}
-                  icon={service.icon}
-                  category={service.category}
-                  title={service.title}
-                  description={service.description}
-                  eta={service.eta}
-                  onSelect={() => setActiveTab('progress')}
-                />
-              ))}
-            </div>
+            {bookmarkedCirculars.length > 0 ? (
+              <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {bookmarkedCirculars.map((item) => (
+                  <article
+                    key={item.code}
+                    className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-xs"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <Badge variant="navy">{item.department}</Badge>
+                        <button
+                          type="button"
+                          onClick={() => toggleBookmark(item)}
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-red-600 hover:text-red-700 cursor-pointer"
+                        >
+                          <Bookmark className="h-3.5 w-3.5 fill-[#FF9933] text-[#FF9933]" />
+                          Remove
+                        </button>
+                      </div>
+                      <h3 className="mt-3 text-base font-semibold text-[#0B1F3A]">
+                        {item.title}
+                      </h3>
+                    </div>
+                    <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-500">
+                      <span>{item.code}</span>
+                      <span>{item.date}</span>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <div className="mt-6 rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center">
+                <p className="text-sm font-medium text-[#0B1F3A]">
+                  No bookmarked circulars yet.
+                </p>
+                <p className="mt-1 text-xs text-slate-500">
+                  Click the bookmark icon on any circular in Explore to save it here.
+                </p>
+              </div>
+            )}
           </section>
         )}
 

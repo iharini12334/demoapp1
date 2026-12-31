@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Calendar, FileText, Hash, RotateCcw } from 'lucide-react';
+import { Bookmark, Calendar, FileText, Hash, RotateCcw } from 'lucide-react';
 import { Badge } from './Badge';
 
 const ARCHIVE_CIRCULARS = [
@@ -85,7 +85,12 @@ const CATEGORIES = ['All', ...new Set(ARCHIVE_CIRCULARS.map((c) => c.category))]
 const DEPARTMENTS = ['All', ...new Set(ARCHIVE_CIRCULARS.map((c) => c.department))];
 const DOC_TYPES = ['All', ...new Set(ARCHIVE_CIRCULARS.map((c) => c.docType))];
 
-export function CircularArchive({ query = '', onSelectCircular }) {
+export function CircularArchive({
+  query = '',
+  onSelectCircular,
+  bookmarkedCodes = [],
+  onToggleBookmark,
+}) {
   const [category, setCategory] = useState('All');
   const [department, setDepartment] = useState('All');
   const [dateFilter, setDateFilter] = useState('All');
@@ -260,6 +265,29 @@ export function CircularArchive({ query = '', onSelectCircular }) {
                   <Badge variant={STATUS_VARIANTS[item.status] || 'neutral'}>
                     {item.status}
                   </Badge>
+                  {onToggleBookmark && (
+                    <button
+                      type="button"
+                      aria-label={
+                        bookmarkedCodes.includes(item.code)
+                          ? `Remove bookmark for ${item.title}`
+                          : `Bookmark ${item.title}`
+                      }
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onToggleBookmark(item);
+                      }}
+                      className="rounded-lg p-1 text-slate-400 transition-colors hover:bg-slate-100 hover:text-[#D97706] cursor-pointer"
+                    >
+                      <Bookmark
+                        className={`h-4 w-4 ${
+                          bookmarkedCodes.includes(item.code)
+                            ? 'fill-[#FF9933] text-[#FF9933]'
+                            : ''
+                        }`}
+                      />
+                    </button>
+                  )}
                 </div>
               </div>
 

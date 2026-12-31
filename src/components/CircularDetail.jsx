@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import {
   ArrowLeft,
+  Bookmark,
   Building2,
   Calendar,
   Download,
@@ -13,7 +14,12 @@ import { Button } from './Button';
 import { ProcedureSteps } from './ProcedureSteps';
 import { DocumentChecklist } from './DocumentChecklist';
 
-export function CircularDetail({ circular, onBack }) {
+export function CircularDetail({
+  circular,
+  onBack,
+  isBookmarked = false,
+  onToggleBookmark,
+}) {
   const [showPdf, setShowPdf] = useState(false);
 
   if (!circular) return null;
@@ -30,15 +36,31 @@ export function CircularDetail({ circular, onBack }) {
       </button>
 
       <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="navy">{circular.department}</Badge>
-          {circular.docType && (
-            <Badge variant="saffron">{circular.docType}</Badge>
-          )}
-          {circular.status && (
-            <Badge variant={circular.status === 'Active' ? 'success' : 'neutral'}>
-              {circular.status}
-            </Badge>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge variant="navy">{circular.department}</Badge>
+            {circular.docType && (
+              <Badge variant="saffron">{circular.docType}</Badge>
+            )}
+            {circular.status && (
+              <Badge variant={circular.status === 'Active' ? 'success' : 'neutral'}>
+                {circular.status}
+              </Badge>
+            )}
+          </div>
+          {onToggleBookmark && (
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => onToggleBookmark(circular)}
+            >
+              <Bookmark
+                className={`h-4 w-4 ${
+                  isBookmarked ? 'fill-[#FF9933] text-[#FF9933]' : ''
+                }`}
+              />
+              {isBookmarked ? 'Remove Bookmark' : 'Bookmark'}
+            </Button>
           )}
         </div>
 
