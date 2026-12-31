@@ -1,5 +1,5 @@
-import { useState } from 'react';
 import { CheckSquare, Square } from 'lucide-react';
+import { useLocalStorage } from '../hooks/useLocalStorage';
 import { Badge } from './Badge';
 
 const DEFAULT_DOCUMENTS = [
@@ -10,7 +10,7 @@ const DEFAULT_DOCUMENTS = [
 ];
 
 export function DocumentChecklist({ documents = DEFAULT_DOCUMENTS }) {
-  const [checked, setChecked] = useState({});
+  const [checked, setChecked] = useLocalStorage('circulara_document_checklist', {});
 
   const toggle = (doc) => {
     setChecked((prev) => ({ ...prev, [doc]: !prev[doc] }));

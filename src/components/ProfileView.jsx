@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Bookmark, CheckCircle2, Clock, Edit3, Save, X } from 'lucide-react';
+import { useLocalStorage } from '../hooks/useLocalStorage';
 import { Badge } from './Badge';
 import { Button } from './Button';
 
@@ -12,7 +13,7 @@ const INITIAL_PROFILE = {
 };
 
 export function ProfileView({ savedCount = 0, procedureStatuses = {} }) {
-  const [profile, setProfile] = useState(INITIAL_PROFILE);
+  const [profile, setProfile] = useLocalStorage('circulara_profile', INITIAL_PROFILE);
   const [draft, setDraft] = useState(INITIAL_PROFILE);
   const [isEditing, setIsEditing] = useState(false);
 

@@ -19,6 +19,7 @@ import { DashboardView } from '../components/DashboardView';
 import { ProgressTracker } from '../components/ProgressTracker';
 import { ProfileView } from '../components/ProfileView';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { useLocalStorage } from '../hooks/useLocalStorage';
 
 const SERVICES = [
   {
@@ -108,7 +109,7 @@ export function Home() {
   const [activeTab, setActiveTab] = useState('dashboard');
   const [query, setQuery] = useState('');
   const [selectedCircular, setSelectedCircular] = useState(null);
-  const [bookmarkedCirculars, setBookmarkedCirculars] = useState([
+  const [bookmarkedCirculars, setBookmarkedCirculars] = useLocalStorage('circulara_bookmarks', [
     {
       code: 'CIR-2026/412',
       title: 'QR-Verifiable Digital Birth & Death Certificates',
