@@ -13,6 +13,7 @@ import { Footer } from '../components/Footer';
 import { Badge } from '../components/Badge';
 import { ServiceCard } from '../components/ServiceCard';
 import { CircularArchive } from '../components/CircularArchive';
+import { CircularDetail } from '../components/CircularDetail';
 import { DashboardView } from '../components/DashboardView';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
@@ -103,6 +104,7 @@ export function Home() {
   useDocumentTitle('Circulara — Citizen Services Portal');
   const [activeTab, setActiveTab] = useState('dashboard');
   const [query, setQuery] = useState('');
+  const [selectedCircular, setSelectedCircular] = useState(null);
 
   const filteredServices = SERVICES.filter(
     (service) =>
@@ -114,7 +116,13 @@ export function Home() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
-      <Navbar activeTab={activeTab} onTabChange={setActiveTab} />
+      <Navbar
+        activeTab={activeTab}
+        onTabChange={(tab) => {
+          setSelectedCircular(null);
+          setActiveTab(tab);
+        }}
+      />
 
       {activeTab === 'dashboard' && (
         <DashboardView
@@ -131,8 +139,17 @@ export function Home() {
 
       <main className="mx-auto max-w-6xl space-y-10 px-5 py-10">
         {activeTab === 'explore' && (
-          <div className="space-y-12">
-            <CircularArchive query={query} />
+          selectedCircular ? (
+            <CircularDetail
+              circular={selectedCircular}
+              onBack={() => setSelectedCircular(null)}
+            />
+          ) : (
+            <div className="space-y-12">
+              <CircularArchive
+                query={query}
+                onSelectCircular={(item) => setSelectedCircular(item)}
+              />
 
             <section>
               <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
@@ -163,7 +180,8 @@ export function Home() {
                 ))}
               </div>
             </section>
-          </div>
+            </div>
+          )
         )}
 
         {activeTab === 'categories' && (

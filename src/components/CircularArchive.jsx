@@ -85,7 +85,7 @@ const CATEGORIES = ['All', ...new Set(ARCHIVE_CIRCULARS.map((c) => c.category))]
 const DEPARTMENTS = ['All', ...new Set(ARCHIVE_CIRCULARS.map((c) => c.department))];
 const DOC_TYPES = ['All', ...new Set(ARCHIVE_CIRCULARS.map((c) => c.docType))];
 
-export function CircularArchive({ query = '' }) {
+export function CircularArchive({ query = '', onSelectCircular }) {
   const [category, setCategory] = useState('All');
   const [department, setDepartment] = useState('All');
   const [dateFilter, setDateFilter] = useState('All');
@@ -249,7 +249,8 @@ export function CircularArchive({ query = '' }) {
         {items.map((item) => (
           <article
             key={item.code}
-            className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-xs transition-all hover:border-[#0B1F3A]/30 hover:shadow-md"
+            onClick={() => onSelectCircular?.(item)}
+            className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-xs transition-all hover:border-[#0B1F3A]/30 hover:shadow-md cursor-pointer"
           >
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
