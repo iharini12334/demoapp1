@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Bookmark, CheckCircle2, Clock, Edit3, Save, X } from 'lucide-react';
 import { useLocalStorage } from '../hooks/useLocalStorage';
+import { validateProfile } from '../utils/validators';
 import { Badge } from './Badge';
 import { Button } from './Button';
 
@@ -16,6 +17,7 @@ export function ProfileView({ savedCount = 0, procedureStatuses = {} }) {
   const [profile, setProfile] = useLocalStorage('circulara_profile', INITIAL_PROFILE);
   const [draft, setDraft] = useState(INITIAL_PROFILE);
   const [isEditing, setIsEditing] = useState(false);
+  const [errors, setErrors] = useState({});
 
   const statuses = Object.values(procedureStatuses);
   const completedCount = statuses.filter((s) => s === 'completed').length;
@@ -24,23 +26,31 @@ export function ProfileView({ savedCount = 0, procedureStatuses = {} }) {
 
   const handleEdit = () => {
     setDraft(profile);
+    setErrors({});
     setIsEditing(true);
   };
 
   const handleCancel = () => {
     setDraft(profile);
+    setErrors({});
     setIsEditing(false);
   };
 
   const handleSave = (e) => {
     e.preventDefault();
+    const result = validateProfile(draft);
+    if (result.hasErrors) {
+      setErrors(result.errors);
+      return;
+    }
     setProfile({
       ...draft,
-      fullName: draft.fullName.trim() || profile.fullName,
-      email: draft.email.trim() || profile.email,
-      district: draft.district.trim() || profile.district,
-      phone: draft.phone.trim() || profile.phone,
+      fullName: draft.fullName.trim(),
+      email: draft.email.trim(),
+      district: draft.district.trim(),
+      phone: draft.phone.trim(),
     });
+    setErrors({});
     setIsEditing(false);
   };
 
@@ -76,6 +86,9 @@ export function ProfileView({ savedCount = 0, procedureStatuses = {} }) {
                   onChange={(e) => setDraft({ ...draft, fullName: e.target.value })}
                   className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-[#0B1F3A] focus:border-[#0B1F3A] focus:outline-none"
                 />
+                {errors.fullName && (
+                  <span className="mt-1 block text-xs text-red-600">{errors.fullName}</span>
+                )}
               </label>
               <label className="block text-sm">
                 <span className="text-xs font-medium text-slate-500">Citizen ID</span>
@@ -94,6 +107,9 @@ export function ProfileView({ savedCount = 0, procedureStatuses = {} }) {
                   onChange={(e) => setDraft({ ...draft, email: e.target.value })}
                   className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-[#0B1F3A] focus:border-[#0B1F3A] focus:outline-none"
                 />
+                {errors.email && (
+                  <span className="mt-1 block text-xs text-red-600">{errors.email}</span>
+                )}
               </label>
               <label className="block text-sm">
                 <span className="text-xs font-medium text-slate-500">District</span>
@@ -103,6 +119,9 @@ export function ProfileView({ savedCount = 0, procedureStatuses = {} }) {
                   onChange={(e) => setDraft({ ...draft, district: e.target.value })}
                   className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-[#0B1F3A] focus:border-[#0B1F3A] focus:outline-none"
                 />
+                {errors.district && (
+                  <span className="mt-1 block text-xs text-red-600">{errors.district}</span>
+                )}
               </label>
               <label className="block text-sm sm:col-span-2">
                 <span className="text-xs font-medium text-slate-500">Phone Number</span>
@@ -112,6 +131,9 @@ export function ProfileView({ savedCount = 0, procedureStatuses = {} }) {
                   onChange={(e) => setDraft({ ...draft, phone: e.target.value })}
                   className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-[#0B1F3A] focus:border-[#0B1F3A] focus:outline-none"
                 />
+                {errors.phone && (
+                  <span className="mt-1 block text-xs text-red-600">{errors.phone}</span>
+                )}
               </label>
             </div>
             <div className="flex items-center gap-3 pt-2">
