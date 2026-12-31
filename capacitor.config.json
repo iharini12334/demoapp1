@@ -1,5 +1,16 @@
 {
   "appId": "com.circulara",
   "appName": "Circulara",
-  "webDir": "dist"
+  "webDir": "dist",
+  "plugins": {
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#0B1F3A"
+    },
+    "SplashScreen": {
+      "launchShowDuration": 1500,
+      "backgroundColor": "#0B1F3A",
+      "showSpinner": false
+    }
+  }
 }
