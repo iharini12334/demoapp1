@@ -11,6 +11,7 @@ import {
 import { Badge } from './Badge';
 import { Button } from './Button';
 import { ProcedureSteps } from './ProcedureSteps';
+import { DocumentChecklist } from './DocumentChecklist';
 
 export function CircularDetail({ circular, onBack }) {
   const [showPdf, setShowPdf] = useState(false);
@@ -82,6 +83,9 @@ export function CircularDetail({ circular, onBack }) {
 
         {/* Step-by-step Procedure */}
         <ProcedureSteps steps={circular.steps} />
+
+        {/* Document Checklist */}
+        <DocumentChecklist documents={circular.documents} />
 
         {/* Source & PDF Actions */}
         <div className="mt-8 flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:flex-row sm:items-center">
