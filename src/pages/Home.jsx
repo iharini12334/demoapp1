@@ -136,6 +136,56 @@ export function Home() {
 
   const categories = [...new Set(SERVICES.map((s) => s.category))];
 
+  const [notifications, setNotifications] = useState([
+    {
+      id: 'notif-1',
+      type: 'circular',
+      title: 'New Circular: Digital Birth Certificate Issuance',
+      message: 'CIR/2026/REV/042 published by Revenue & Civil Registration.',
+      time: '10m ago',
+      read: false,
+      targetTab: 'explore',
+    },
+    {
+      id: 'notif-2',
+      type: 'update',
+      title: 'Important Update: PM-KISAN e-KYC Deadline Extended',
+      message: 'Beneficiaries have until 31 Jan 2027 to complete biometric verification.',
+      time: '2h ago',
+      read: false,
+      targetTab: 'explore',
+    },
+    {
+      id: 'notif-3',
+      type: 'reminder',
+      title: 'Saved Procedure Reminder: Scholarship Renewal',
+      message: 'Your saved procedure is currently In Progress. Upload income proof.',
+      time: '1d ago',
+      read: false,
+      targetTab: 'progress',
+    },
+  ]);
+
+  const handleMarkNotificationRead = (id) => {
+    setNotifications((prev) =>
+      prev.map((n) => (n.id === id ? { ...n, read: true } : n))
+    );
+  };
+
+  const handleMarkAllNotificationsRead = () => {
+    setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
+  };
+
+  const handleDismissNotification = (id) => {
+    setNotifications((prev) => prev.filter((n) => n.id !== id));
+  };
+
+  const handleSelectNotification = (item) => {
+    handleMarkNotificationRead(item.id);
+    setSelectedCircular(null);
+    if (item.targetTab) setActiveTab(item.targetTab);
+  };
+
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <Navbar
@@ -144,6 +194,11 @@ export function Home() {
           setSelectedCircular(null);
           setActiveTab(tab);
         }}
+        notifications={notifications}
+        onMarkNotificationRead={handleMarkNotificationRead}
+        onMarkAllNotificationsRead={handleMarkAllNotificationsRead}
+        onDismissNotification={handleDismissNotification}
+        onSelectNotification={handleSelectNotification}
       />
 
       {activeTab === 'dashboard' && (

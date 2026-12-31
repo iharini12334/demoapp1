@@ -9,6 +9,7 @@ import {
   User,
 } from 'lucide-react';
 import { Button } from './Button';
+import { NotificationCentre } from './NotificationCentre';
 
 export const NAV_ITEMS = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -19,7 +20,15 @@ export const NAV_ITEMS = [
   { id: 'profile', label: 'Profile', icon: User },
 ];
 
-export function Navbar({ activeTab = 'dashboard', onTabChange }) {
+export function Navbar({
+  activeTab = 'dashboard',
+  onTabChange,
+  notifications = [],
+  onMarkNotificationRead,
+  onMarkAllNotificationsRead,
+  onDismissNotification,
+  onSelectNotification,
+}) {
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-white">
       {/* Top official utility bar */}
@@ -85,6 +94,13 @@ export function Navbar({ activeTab = 'dashboard', onTabChange }) {
         </nav>
 
         <div className="flex items-center gap-2.5">
+          <NotificationCentre
+            notifications={notifications}
+            onMarkRead={onMarkNotificationRead}
+            onMarkAllRead={onMarkAllNotificationsRead}
+            onDismiss={onDismissNotification}
+            onSelectNotification={onSelectNotification}
+          />
           <Button
             variant="primary"
             size="sm"
