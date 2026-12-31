@@ -18,6 +18,7 @@ import { CircularDetail } from '../components/CircularDetail';
 import { DashboardView } from '../components/DashboardView';
 import { ProgressTracker } from '../components/ProgressTracker';
 import { ProfileView } from '../components/ProfileView';
+import { ActivityHistory } from '../components/ActivityHistory';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 
@@ -121,12 +122,35 @@ export function Home() {
 
   const bookmarkedCodes = bookmarkedCirculars.map((c) => c.code);
 
+  const [activities, setActivities] = useLocalStorage('circulara_activity_history', [
+    {
+      id: 'act-1',
+      type: 'view',
+      title: 'QR-Verifiable Digital Birth & Death Certificates',
+      time: 'Just now',
+    },
+  ]);
+
+  const recordActivity = (type, title) => {
+    setActivities((prev) => [
+      {
+        id: `act-${Date.now()}`,
+        type,
+        title,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      },
+      ...prev.slice(0, 19),
+    ]);
+  };
+
   const toggleBookmark = (circular) => {
+    const exists = bookmarkedCirculars.some((item) => item.code === circular.code);
     setBookmarkedCirculars((prev) =>
-      prev.some((item) => item.code === circular.code)
+      exists
         ? prev.filter((item) => item.code !== circular.code)
         : [...prev, circular]
     );
+    recordActivity('bookmark', `${exists ? 'Removed' : 'Saved'} ${circular.title}`);
   };
 
   const filteredServices = SERVICES.filter(
@@ -352,10 +376,16 @@ export function Home() {
         {activeTab === 'progress' && <ProgressTracker />}
 
         {activeTab === 'profile' && (
-          <ProfileView
-            savedCount={savedIds.length}
-            procedureStatuses={procedureStatuses}
-          />
+          <div className="space-y-6">
+            <ProfileView
+              savedCount={savedIds.length}
+              procedureStatuses={procedureStatuses}
+            />
+            <ActivityHistory
+              activities={activities}
+              onClearHistory={() => setActivities([])}
+            />
+          </div>
         )}
       </main>
 
