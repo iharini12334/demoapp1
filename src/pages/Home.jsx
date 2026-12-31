@@ -19,6 +19,7 @@ import { DashboardView } from '../components/DashboardView';
 import { ProgressTracker } from '../components/ProgressTracker';
 import { ProfileView } from '../components/ProfileView';
 import { ActivityHistory } from '../components/ActivityHistory';
+import { SettingsView } from '../components/SettingsView';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 
@@ -385,6 +386,7 @@ export function Home() {
               activities={activities}
               onClearHistory={() => setActivities([])}
             />
+            <SettingsView />
           </div>
         )}
       </main>
