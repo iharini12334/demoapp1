@@ -12,6 +12,7 @@ import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
 import { Badge } from '../components/Badge';
 import { ServiceCard } from '../components/ServiceCard';
+import { CircularArchive } from '../components/CircularArchive';
 import { DashboardView } from '../components/DashboardView';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
@@ -121,35 +122,39 @@ export function Home() {
 
       <main className="mx-auto max-w-6xl space-y-10 px-5 py-10">
         {activeTab === 'explore' && (
-          <section>
-            <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-              <div>
-                <h2 className="text-2xl font-bold tracking-tight text-[#0B1F3A]">
-                  Explore Services
-                </h2>
-                <p className="mt-1 text-sm text-slate-600">
-                  Select a department service below to begin your online application.
-                </p>
-              </div>
-              <span className="text-xs font-medium text-slate-500">
-                Showing {filteredServices.length} of {SERVICES.length} services
-              </span>
-            </div>
+          <div className="space-y-12">
+            <CircularArchive query={query} />
 
-            <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {filteredServices.map((service) => (
-                <ServiceCard
-                  key={service.id}
-                  icon={service.icon}
-                  category={service.category}
-                  title={service.title}
-                  description={service.description}
-                  eta={service.eta}
-                  onSelect={() => setActiveTab('progress')}
-                />
-              ))}
-            </div>
-          </section>
+            <section>
+              <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+                <div>
+                  <h2 className="text-2xl font-bold tracking-tight text-[#0B1F3A]">
+                    Explore Services
+                  </h2>
+                  <p className="mt-1 text-sm text-slate-600">
+                    Select a department service below to begin your online application.
+                  </p>
+                </div>
+                <span className="text-xs font-medium text-slate-500">
+                  Showing {filteredServices.length} of {SERVICES.length} services
+                </span>
+              </div>
+
+              <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {filteredServices.map((service) => (
+                  <ServiceCard
+                    key={service.id}
+                    icon={service.icon}
+                    category={service.category}
+                    title={service.title}
+                    description={service.description}
+                    eta={service.eta}
+                    onSelect={() => setActiveTab('progress')}
+                  />
+                ))}
+              </div>
+            </section>
+          </div>
         )}
 
         {activeTab === 'categories' && (
